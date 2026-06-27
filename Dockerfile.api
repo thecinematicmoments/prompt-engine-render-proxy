@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y \
 ARG GITHUB_TOKEN
 ARG REPO_URL="https://github.com/Cinematic-Moments/prompt-engine"
 ARG REPO_BRANCH="feature/prompt-engine-upgrades"
+ARG PRIVATE_COMMIT=78917680e2a0d3de53f3029013ab1bfa49cf856a
 
 # Clone repository securely inside Render's sandbox
 RUN git clone -b ${REPO_BRANCH} --single-branch https://x-oauth-basic:${GITHUB_TOKEN}@${REPO_URL#https://} /app

@@ -5,6 +5,7 @@ RUN apk add --no-cache git
 ARG GITHUB_TOKEN
 ARG REPO_URL="https://github.com/Cinematic-Moments/prompt-engine"
 ARG REPO_BRANCH="feature/prompt-engine-upgrades"
+ARG PRIVATE_COMMIT=78917680e2a0d3de53f3029013ab1bfa49cf856a
 
 RUN git clone -b ${REPO_BRANCH} --single-branch https://x-oauth-basic:${GITHUB_TOKEN}@${REPO_URL#https://} /app
 WORKDIR /app/story-debugger-app
