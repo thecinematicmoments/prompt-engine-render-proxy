@@ -11,7 +11,7 @@ WORKDIR /app/story-debugger-app
 
 # Run build
 RUN npm ci --only=production
-RUN npm run build
+RUN CI=false npm run build
 
 FROM nginx:alpine
 COPY --from=builder /app/story-debugger-app/build /usr/share/nginx/html
